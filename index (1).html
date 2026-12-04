@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culinary English: Vocabulary (TR) & Grammar Practice (EN)</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --secondary: #0f172a;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 35px 20px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            max-width: 750px;
+            margin: 0 auto 12px auto;
+        }
+
+        .badge-header {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid #f59e0b;
+            color: #fde68a;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* AUDIO CONTROL PANEL */
+        .audio-control-bar {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: #ffffff;
+            border: 2px solid var(--primary);
+            border-radius: 14px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .audio-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .audio-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .gender-btn, .speed-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            background: #f1f5f9;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .gender-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .speed-btn.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        select.voice-select {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            max-width: 210px;
+            background: white;
+        }
+
+        /* TABS */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+            background: white;
+            padding: 10px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 11px 16px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover { background: #f1f5f9; color: var(--text); }
+        .tab-btn.active { background: var(--primary); color: white; }
+
+        .tab-content { display: none; animation: fadeIn 0.25s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* VOCABULARY SECTION (TURKISH MEANINGS) */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 260px;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .search-box:focus { border-color: var(--primary); }
+
+        .filter-btn {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .filter-btn.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .order-badge {
+            background: var(--secondary);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .cat-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+        .cat-tech { background: #fef3c7; color: #92400e; }
+        .cat-equip { background: #e0f2fe; color: #075985; }
+        .cat-phrase { background: #dcfce7; color: #166534; }
+        .cat-adj { background: #f3e8ff; color: #6b21a8; }
+
+        .term {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 4px;
+        }
+
+        .meaning-tr {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .example-box {
+            background: #f8fafc;
+            border-left: 3px solid var(--primary);
+            padding: 12px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .example-en {
+            font-style: italic;
+            color: var(--text);
+            font-size: 0.94rem;
+            margin-bottom: 6px;
+        }
+
+        .example-tr {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            margin-bottom: 10px;
+        }
+
+        .speak-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .speak-btn {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid #bfdbfe;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .speak-btn:hover { background: var(--primary); color: white; }
+
+        .speak-btn.sentence-btn {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #fde68a;
+        }
+        .speak-btn.sentence-btn:hover { background: #d97706; color: white; }
+
+        /* EXERCISE BOXES (100% ENGLISH) */
+        .exercise-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .topic-pill {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .question-prompt {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 18px;
+            line-height: 1.7;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+        .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: #14532d; font-weight: 700; }
+        .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: #7f1d1d; }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text);
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .inline-input {
+            padding: 6px 12px;
+            font-size: 1.05rem;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            min-width: 180px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-align: center;
+        }
+
+        .full-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1.05rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+        .full-input:focus { outline: none; border-color: var(--primary); }
+
+        .feedback-msg {
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .word-bank, .answer-zone {
+            min-height: 58px;
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .answer-zone {
+            background: #f8fafc;
+            border: 2px dashed var(--primary);
+        }
+
+        .word-bank {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+        }
+
+        .word-chip {
+            background: white;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+        }
+        .word-chip:hover { background: var(--primary-light); }
+
+        @media (max-width: 650px) {
+            .audio-control-bar { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🍳 Kitchen Hacks: Kelime Sözlüğü (TR) & Dilbilgisi Alıştırmaları (EN)</h1>
+        <p>1. Sekmede Videodaki Sıralı Kelimelerin Türkçe Anlamları • Diğer Sekmelerde %100 İngilizce Dilbilgisi Alıştırmaları</p>
+        <span class="badge-header">50 Sıralı Kelime (TR Anlamlı) • 110 İngilizce Dilbilgisi Sorusu (Türkçesiz)</span>
+    </header>
+
+    <!-- AUDIO CONTROL BAR -->
+    <div class="audio-control-bar">
+        <div class="audio-group">
+            <span class="audio-label">🎙️ Ses / Voice:</span>
+            <button class="gender-btn active" id="btnFemale" onclick="setGender('female')">👩 Kadın / Female</button>
+            <button class="gender-btn" id="btnMale" onclick="setGender('male')">👨 Erkek / Male</button>
+            <select id="voiceSelect" class="voice-select"></select>
+        </div>
+
+        <div class="audio-group">
+            <span class="audio-label">⚡ Hız / Speed:</span>
+            <button class="speed-btn" onclick="setSpeed(0.6, this)">0.6x</button>
+            <button class="speed-btn" onclick="setSpeed(0.8, this)">0.8x</button>
+            <button class="speed-btn active" onclick="setSpeed(1.0, this)">1.0x</button>
+            <button class="speed-btn" onclick="setSpeed(1.2, this)">1.2x</button>
+        </div>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('vocab', this)">📚 1. Kelime Listesi (Türkçe Anlamlı - 50)</button>
+        <button class="tab-btn" onclick="switchTab('mc', this)">📝 2. Grammar Multiple Choice (35)</button>
+        <button class="tab-btn" onclick="switchTab('gap', this)">✍️ 3. Verb Forms & Prepositions (30)</button>
+        <button class="tab-btn" onclick="switchTab('transform', this)">🔄 4. Sentence Transformation (20)</button>
+        <button class="tab-btn" onclick="switchTab('order', this)">🧩 5. Sentence Structure Builder (25)</button>
+    </nav>
+
+    <!-- TAB 1: VOCABULARY WITH TURKISH MEANINGS -->
+    <section id="tab-vocab" class="tab-content active">
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-box" placeholder="İngilizce kelime, Türkçe anlam veya süre (örn: 03:27) ara...">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="filter-btn active" data-filter="all">Tümü (Kronolojik)</button>
+                <button class="filter-btn" data-filter="tech">Pişirme & Hazırlık</button>
+                <button class="filter-btn" data-filter="equip">Ekipman & Malzeme</button>
+                <button class="filter-btn" data-filter="phrase">Kalıp & Deyim</button>
+                <button class="filter-btn" data-filter="adj">Sıfat & Doku</button>
+            </div>
+        </div>
+        <div class="grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- TAB 2: MULTIPLE CHOICE GRAMMAR (100% ENGLISH) -->
+    <section id="tab-mc" class="tab-content">
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <div><strong>Item:</strong> <span id="mcProgress">1 / 35</span></div>
+                <div><strong>Score:</strong> <span id="mcScore" style="color:var(--success)">0</span> Correct | <span id="mcWrong" style="color:var(--danger)">0</span> Incorrect</div>
+                <button class="btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="initMC()">Reset</button>
+            </div>
+            <span class="topic-pill" id="mcTopic"></span>
+            <div class="question-prompt" id="mcQuestion"></div>
+            <div id="mcOptions"></div>
+            <div class="feedback-msg" id="mcFeedback"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+                <button class="speak-btn sentence-btn" id="mcSpeakBtn" style="display:none;" onclick="speakCurrentMC()">🔊 Listen to Complete Sentence</button>
+                <button class="btn-primary" id="mcNextBtn" style="display:none; margin-left:auto;" onclick="nextMC()">Next Item ➡️</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 3: VERB FORMS & PREPOSITIONS (100% ENGLISH) -->
+    <section id="tab-gap" class="tab-content">
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <div><strong>Item:</strong> <span id="gapProgress">1 / 30</span></div>
+                <div><strong>Score:</strong> <span id="gapScore" style="color:var(--success)">0</span></div>
+                <button class="btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="initGap()">Reset</button>
+            </div>
+            <span class="topic-pill" id="gapTopic"></span>
+            <p style="color:var(--text-muted); margin-bottom:12px;">Type the grammatically correct form of the word in parentheses or the missing particle:</p>
+            <div class="question-prompt" id="gapSentence" style="background:#f8fafc; padding:18px; border-radius:12px; border-left:4px solid var(--primary);"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn-primary" onclick="checkGap()">Check Answer</button>
+                <button class="btn-secondary" onclick="showGap()">Reveal Answer</button>
+                <button class="btn-secondary" id="gapNextBtn" style="display:none;" onclick="nextGap()">Next Item ➡️</button>
+            </div>
+            <div class="feedback-msg" id="gapFeedback"></div>
+        </div>
+    </section>
+
+    <!-- TAB 4: SENTENCE TRANSFORMATION (100% ENGLISH) -->
+    <section id="tab-transform" class="tab-content">
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <div><strong>Item:</strong> <span id="trProgress">1 / 20</span></div>
+                <div><strong>Score:</strong> <span id="trScore" style="color:var(--success)">0</span></div>
+                <button class="btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="initTransform()">Reset</button>
+            </div>
+            <span class="topic-pill" id="trTopic"></span>
+            <p style="color:var(--text-muted); margin-bottom:8px;">Rewrite the sentence using the prompt starter so that it keeps the exact same meaning:</p>
+            <div style="background:#f8fafc; padding:16px; border-radius:10px; margin-bottom:14px; border-left:4px solid var(--secondary);">
+                <div style="font-size:1.1rem; font-weight:700; margin-bottom:6px;" id="trOriginal"></div>
+                <div style="color:var(--primary-dark); font-weight:700;">Starter: <span id="trStarter" style="background:var(--primary-light); padding:2px 8px; border-radius:6px;"></span></div>
+            </div>
+            <input type="text" id="trInput" class="full-input" placeholder="Type the complete rewritten sentence..." autocomplete="off" onkeypress="if(event.key==='Enter') checkTransform()">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn-primary" onclick="checkTransform()">Check Sentence</button>
+                <button class="btn-secondary" onclick="showTransform()">Show Model Answer</button>
+                <button class="btn-secondary" id="trNextBtn" style="display:none;" onclick="nextTransform()">Next Item ➡️</button>
+            </div>
+            <div class="feedback-msg" id="trFeedback"></div>
+        </div>
+    </section>
+
+    <!-- TAB 5: SENTENCE STRUCTURE BUILDER (100% ENGLISH) -->
+    <section id="tab-order" class="tab-content">
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <div><strong>Item:</strong> <span id="ordProgress">1 / 25</span></div>
+                <div><strong>Score:</strong> <span id="ordScore" style="color:var(--success)">0</span></div>
+                <button class="btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="initOrder()">Reset</button>
+            </div>
+            <span class="topic-pill" id="ordTopic"></span>
+            <p style="color:var(--text-muted); margin-bottom:12px;">Click the tiles in the correct grammatical order to build the sentence:</p>
+            
+            <div class="answer-zone" id="answerZone"></div>
+            <div class="word-bank" id="wordBank"></div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn-primary" onclick="checkOrder()">Verify Structure</button>
+                <button class="btn-secondary" onclick="resetCurrentOrder()">Clear Tiles</button>
+                <button class="btn-secondary" id="ordNextBtn" style="display:none;" onclick="nextOrder()">Next Sentence ➡️</button>
+            </div>
+            <div class="feedback-msg" id="ordFeedback"></div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // 1. CHRONOLOGICAL VOCABULARY WITH TURKISH MEANINGS (50 ITEMS)
+    const vocabulary = [
+        { id: 1, time: "00:08", cat: "tech", catName: "Hazırlık", term: "Peel", meaning: "Kabuğunu soymak", en: "I've spent so much time in my life peeling garlic, it's kind of sad.", tr: "Hayatımda sarımsak soymaya o kadar çok zaman harcadım ki biraz üzücü." },
+        { id: 2, time: "00:16", cat: "equip", catName: "Malzeme", term: "Clove (of garlic)", meaning: "Sarımsak dişi", en: "So what I do is peel my cloves, this step you can't avoid.", tr: "Yaptığım şey sarımsak dişlerini soymak, bu adımdan kaçamazsınız." },
+        { id: 3, time: "00:25", cat: "tech", catName: "Hazırlık", term: "Smash", meaning: "Ezmek, bastırarak kırmak", en: "You can use a paring knife or smash them on your cutting board.", tr: "Soyma bıçağı kullanabilir veya kesme tahtanızda onları ezebilirsiniz." },
+        { id: 4, time: "00:46", cat: "tech", catName: "Hazırlık", term: "Give it a squeeze", meaning: "Hafifçe sıkmak", en: "So give it a little squeeze, and the garlic falls right out.", tr: "Hafifçe sıkın, sarımsak kendiliğinden dışarı çıkacaktır." },
+        { id: 5, time: "00:52", cat: "phrase", catName: "Kalıp & Deyim", term: "Pop right out", meaning: "Kendiliğinden kolayca dışarı fırlamak / çıkmak", en: "Put your cloves of garlic in the microwave and they pop right out.", tr: "Sarımsak dişlerini mikrodalgaya koyun, kolayca dışarı çıkacaklardır." },
+        { id: 6, time: "01:05", cat: "equip", catName: "Ekipman", term: "Pint glass", meaning: "Büyük boy (yaklaşık 470 ml) kalın cam bardak", en: "And then we get our pint glass, push down against the edge and voila, it is peeled.", tr: "Büyük boy cam bardağımızı alıyoruz, kenarına bastırıp aşağı itiyoruz ve işte soyuldu." },
+        { id: 7, time: "01:38", cat: "adj", catName: "Sıfat & Doku", term: "Sticky ingredients", meaning: "Yapışkan malzemeler (bal, pekmez, mısır şurubu vb.)", en: "Anytime you're measuring sticky ingredients like honey or molasses, you always leave a lot behind.", tr: "Bal veya pekmez gibi yapışkan malzemeleri ölçerken kapta her zaman çok fazla kalıntı bırakırsınız." },
+        { id: 8, time: "01:48", cat: "equip", catName: "Malzeme", term: "Non-stick spray", meaning: "Yapışmaz pişirme spreyi (yağ spreyi)", en: "The non-stick spray will let the honey release and we'll get more out of it.", tr: "Yapışmaz sprey balın kolayca akmasını sağlar ve kabın içinden daha fazlasını alırız." },
+        { id: 9, time: "02:15", cat: "tech", catName: "Hazırlık", term: "Scoop out", meaning: "Kaşıkla sıyırıp çıkarmak", en: "You don't have to get a spoon or a spatula and scoop it out.", tr: "Bir kaşık veya spatula alıp onu sıyırarak çıkarmak zorunda kalmazsınız." },
+        { id: 10, time: "02:23", cat: "tech", catName: "Güvenlik", term: "Stabilize", meaning: "Sabitlemek, kaymasını önlemek", en: "One thing that I've taught throughout my whole career is always stabilize your cutting board.", tr: "Tüm kariyerim boyunca öğrettiğim bir şey varsa o da kesme tahtanızı her zaman sabitlemenizdir." },
+        { id: 11, time: "02:36", cat: "adj", catName: "Sıfat & Doku", term: "Damp", meaning: "Hafif nemli", en: "So all you got to do with the paper towel is get it damp and squeeze it out.", tr: "Kağıt havluyla tek yapmanız gereken onu hafifçe nemlendirmek ve suyunu sıkmaktır." },
+        { id: 12, time: "02:44", cat: "adj", catName: "Sıfat & Doku", term: "Sturdy", meaning: "Sağlam, sarsılmaz, sabit", en: "Now my cutting board is super sturdy, it won't move around and I'm going to be safe.", tr: "Artık kesme tahtam aşırı sağlam, yerinden oynamayacak ve güvende olacağım." },
+        { id: 13, time: "02:50", cat: "phrase", catName: "Kalıp & Deyim", term: "Wipe your station down", meaning: "Çalışma tezgahını silip temizlemek", en: "And when you're done with the paper towel, you can wipe your station down.", tr: "Kağıt havluyla işiniz bittiğinde çalışma tezgahınızı onunla silebilirsiniz." },
+        { id: 14, time: "03:05", cat: "adj", catName: "Sıfat & Doku", term: "Neat and clean", meaning: "Düzenli ve tertemiz", en: "Every time you have a peel, you can peel everything into the bowl, your station is neat and clean.", tr: "Ne zaman kabuk soysanız hepsini kaseye atabilirsiniz; tezgahınız düzenli ve temiz kalır." },
+        { id: 15, time: "03:27", cat: "equip", catName: "Ekipman", term: "Microplane", meaning: "İnce el rendesi (narenciye kabuğu, sarımsak, parmesan için)", en: "One of my favorite things to do with a microplane is flip it over.", tr: "İnce el rendesiyle yapmayı en sevdiğim şeylerden biri onu ters çevirmektir." },
+        { id: 16, time: "03:32", cat: "tech", catName: "Hazırlık", term: "Zest", meaning: "Limon/portakal kabuğunun renkli dış kısmını rendelemek", en: "When I'm zesting lemons or limes, I like to flip it over so that I can see what I'm working on.", tr: "Limon veya misket limonu kabuğu rendelerken ne yaptığımı görebilmek için rendeyi ters çevirmeyi severim." },
+        { id: 17, time: "03:58", cat: "equip", catName: "Ekipman", term: "Pair of tongs", meaning: "Mutfak maşası", en: "If you don't have a citrus juicer, one of the best tools for this is a pair of tongs.", tr: "Narenciye sıkacağınız yoksa bunun için en iyi aletlerden biri mutfak maşasıdır." },
+        { id: 18, time: "04:08", cat: "phrase", catName: "Kalıp & Deyim", term: "Leverage", meaning: "Kaldıraç kuvveti, fiziksel avantaj", en: "Get the lemon in there, and now you have some mechanical advantage, some leverage.", tr: "Limonu araya yerleştirin; artık mekanik bir avantaja, yani kaldıraç kuvvetine sahipsiniz." },
+        { id: 19, time: "04:20", cat: "phrase", catName: "Kalıp & Deyim", term: "Crack a cold one", meaning: "Soğuk bir şişe içecek açmak (günlük deyim)", en: "Another use for those tongs is cracking a cold one.", tr: "O mutfak maşasının bir diğer kullanım alanı da soğuk bir içecek açmaktır." },
+        { id: 20, time: "04:55", cat: "phrase", catName: "Kalıp & Deyim", term: "Harness the power of steam", meaning: "Buharın gücünden yararlanmak / kontrol altına almak", en: "One thing professional chefs do that home cooks almost never do is they harness the power of steam.", tr: "Profesyonel şeflerin yapıp ev aşçılarının neredeyse hiç yapmadığı bir şey buharın gücünden yararlanmaktır." },
+        { id: 21, time: "05:15", cat: "tech", catName: "Pişirme", term: "Trap the steam", meaning: "Buharı içeri hapsetmek", en: "That bowl is going to trap the steam and cook from the top.", tr: "O kase buharı içeri hapsedecek ve yemeği üstten de pişirecek." },
+        { id: 22, time: "05:24", cat: "tech", catName: "Pişirme", term: "Give a little spritz", meaning: "Hafifçe su püskürtmek", en: "Get a little squeeze bottle of water, give it a little spritz.", tr: "İçinde su olan küçük bir sıkma şişesi alın ve hafifçe su püskürtün." },
+        { id: 23, time: "05:32", cat: "phrase", catName: "Mutfak Terimi", term: "Sunny side up / Over easy", meaning: "Tek tarafı pişmiş (göz) yumurta / İki tarafı az pişmiş yumurta", en: "Say you don't want to do over easy, you want to keep that sunny side up.", tr: "Diyelim ki yumurtayı çevirerek pişirmek istemiyorsunuz, göz yumurta şeklinde kalsın istiyorsunuz." },
+        { id: 24, time: "06:01", cat: "phrase", catName: "Kalıp & Deyim", term: "Swear by (a method)", meaning: "Bir yöntemin kesinlikle en iyisi olduğuna inanmak, kefil olmak", en: "She used to do them in the microwave and she swore by this method.", tr: "Pirinci mikrodalgada yapardı ve bu yöntemin şaşmazlığına kefil olurdu." },
+        { id: 25, time: "06:08", cat: "tech", catName: "Hazırlık", term: "Excess starch", meaning: "Fazla nişasta", en: "I have my rice in a bowl and I rinsed it three or four times just to get the excess starch off.", tr: "Pirincimi bir kaseye koydum ve fazla nişastasını akıtmak için üç dört kez yıkadım." },
+        { id: 26, time: "06:16", cat: "tech", catName: "Hazırlık", term: "Poke vent holes", meaning: "Buhar çıkışı için küçük hava delikleri açmak", en: "Wrap it tightly with plastic wrap, poke one or two vent holes and pop it in the microwave.", tr: "Streç filmle sıkıca sarın, bir veya iki buhar deliği açın ve mikrodalgaya atın." },
+        { id: 27, time: "06:38", cat: "tech", catName: "Pişirme", term: "Fluff up", meaning: "Çatalla havalandırarak kabartmak (tane tane yapmak)", en: "I'm just going to give it a little bit of a fluff up.", tr: "Pirinci çatalla hafifçe havalandırıp kabartacağım." },
+        { id: 28, time: "06:45", cat: "phrase", catName: "Kalıp & Deyim", term: "Cook for a crowd", meaning: "Kalabalık bir grup için yemek pişirmek", en: "Cooking rice for a crowd, the oven is your best friend.", tr: "Kalabalık bir grup için pilav pişirirken fırın en iyi dostunuzdur." },
+        { id: 29, time: "07:17", cat: "phrase", catName: "Kalıp & Deyim", term: "Bulk rice", meaning: "Büyük miktarda / toplu pilav", en: "This is just a great way to do bulk rice for a larger crowd.", tr: "Bu, daha kalabalık gruplar için toplu pilav yapmanın harika bir yoludur." },
+        { id: 30, time: "07:36", cat: "adj", catName: "Sıfat & Doku", term: "Mushy", meaning: "Lapa olmuş, aşırı yumuşayıp dağılmış", en: "The ice cube is going to steam it without making it mushy.", tr: "Buz küpü pilavı lapa yapmadan buharla ısıtacaktır." },
+        { id: 31, time: "08:09", cat: "adj", catName: "Sıfat & Doku", term: "Low profile", meaning: "Az yer kaplayan, ince profilli", en: "They're great for storage, they're very low profile.", tr: "Kilitli poşetler saklama için harikadır, dolapta çok az yer kaplarlar." },
+        { id: 32, time: "08:33", cat: "tech", catName: "Saklama", term: "Stack neatly", meaning: "Düzgünce üst üste istiflemek", en: "You want things to stack neatly, flat packing your food works every time.", tr: "Eşyaların düzgünce üst üste istiflenmesini istersiniz; yiyecekleri düz paketlemek her zaman işe yarar." },
+        { id: 33, time: "08:42", cat: "tech", catName: "Saklama", term: "Defrost", meaning: "Buzunu çözdürmek", en: "Because it's flat, it has a lot of surface area and it defrosts like a dream.", tr: "Düz olduğu için yüzey alanı geniştir ve buzu rüya gibi (hızlıca) çözülür." },
+        { id: 34, time: "09:10", cat: "tech", catName: "Saklama", term: "Single portions", meaning: "Tek porsiyonluk miktarlar", en: "Freeze it into cubes, and then you can store these single portions out every time.", tr: "Küp kalıplarda dondurun; böylece her seferinde tek porsiyonluk miktarlar halinde saklayabilirsiniz." },
+        { id: 35, time: "09:33", cat: "phrase", catName: "Kalıp & Deyim", term: "Keep track of", meaning: "Takibini yapmak, ne zaman konulduğunu izlemek", en: "It's super important to keep track of when things were put in containers.", tr: "Yiyeceklerin kaplara ne zaman konulduğunun takibini yapmak son derece önemlidir." },
+        { id: 36, time: "09:39", cat: "equip", catName: "Ekipman", term: "Painter's tape", meaning: "Kağıt maskeleme bandı (etiketleme için)", en: "I get some painter's tape and we lay it out flat to write the date.", tr: "Biraz kağıt maskeleme bandı alıyorum ve tarih yazmak için düz bir zemine yapıştırıyorum." },
+        { id: 37, time: "11:06", cat: "adj", catName: "Sıfat & Doku", term: "Light, airy, fluffy greens", meaning: "Hafif, havadar ve hacimli yeşillikler", en: "I don't want a messed salad. I want nice light, airy, fluffy greens.", tr: "Ezilmiş bir salata istemiyorum. Güzel, hafif, havadar ve hacimli yeşillikler istiyorum." },
+        { id: 38, time: "11:13", cat: "tech", catName: "Hazırlık", term: "Toss (a salad)", meaning: "Salatayı sosuyla hafifçe harmanlamak / karıştırmak", en: "Get in there and toss your salad nice and lightly around the bowl.", tr: "Elinizi kaseye daldırın ve salatayı sosuyla güzelce, hafifçe harmanlayın." },
+        { id: 39, time: "11:48", cat: "adj", catName: "Sıfat & Doku", term: "Intact / Not soggy", meaning: "Bütünlüğü bozulmamış, ezilmemiş / Sulanıp yumuşamamış", en: "My greens are still all intact, not soggy.", tr: "Yeşilliklerimin hala tamamı diri ve bütünlüğü bozulmamış, sulanıp sönmemiş." },
+        { id: 40, time: "12:10", cat: "tech", catName: "Pişirme", term: "Toast evenly", meaning: "Eşit şekilde kavurmak / kızartmak", en: "To ensure that they are toasted evenly, toast them in the oven on a tray.", tr: "Eşit şekilde kavrulmalarını sağlamak için kuruyemişleri fırında tepside kavurun." },
+        { id: 41, time: "12:48", cat: "equip", catName: "Ekipman", term: "Squeeze bottle", meaning: "Sos sıkma şişesi", en: "Squeeze bottles are a great way to deliver sauces, garnishes, and dressings.", tr: "Sıkma şişeleri sosları, süslemeleri ve salata soslarını tabağa aktarmanın harika bir yoludur." },
+        { id: 42, time: "13:11", cat: "phrase", catName: "Kalıp & Deyim", term: "Big blobs (of sauce)", meaning: "Sosun tabağa büyük, şekilsiz yığınlar halinde dökülmesi", en: "It's a great way to get sauce in the area that you want without big blobs of it.", tr: "Sosu tabağa büyük, şekilsiz yığınlar halinde dökmeden istediğiniz noktaya koymanın harika bir yoludur." },
+        { id: 43, time: "13:19", cat: "tech", catName: "Sunum", term: "Garnish", meaning: "Tabağı süslemek, garnitür eklemek", en: "Squeeze bottles are also great for garnishing your desserts.", tr: "Sıkma şişeleri tatlılarınızı süslemek için de harikadır." },
+        { id: 44, time: "13:47", cat: "adj", catName: "Sıfat & Doku", term: "Ripe", meaning: "Olgunlaşmış (meyve)", en: "If you have a peach or a piece of pineapple that's not super ripe, throw it on the grill.", tr: "Tam olarak olgunlaşmamış bir şeftaliniz veya ananas diliminiz varsa, onu ızgaraya atın." },
+        { id: 45, time: "13:55", cat: "tech", catName: "Pişirme", term: "Concentrate the flavor", meaning: "Lezzeti yoğunlaştırmak", en: "Throw it on the grill. It's going to concentrate some of that flavor, make it sweeter.", tr: "Izgaraya atın; bu işlem meyvenin lezzetini yoğunlaştıracak ve daha tatlı hale getirecektir." },
+        { id: 46, time: "14:04", cat: "equip", catName: "Temizlik", term: "Debris", meaning: "Izgara üzerindeki yemek artıkları / kalıntılar", en: "I make sure my grill is clean, there's no debris on it.", tr: "Izgaramın temiz olduğundan, üzerinde hiçbir yemek kalıntısı bulunmadığından emin olurum." },
+        { id: 47, time: "14:10", cat: "tech", catName: "Pişirme", term: "Char & Grill marks", meaning: "Hafif yanık is lezzeti ve ızgara izleri", en: "It's going to take just a little bit longer to get that char and get those marks on there.", tr: "O hafif isli kızarıklığı ve ızgara izlerini elde etmek biraz daha uzun sürecektir." },
+        { id: 48, time: "15:02", cat: "adj", catName: "Sıfat & Doku", term: "Sheen", meaning: "Parlaklık, yağlı parlak tabaka", en: "Just enough oil to give it a nice sheen and jumpstart that browning on the skin.", tr: "Sadece hoş bir parlaklık verecek ve derinin kızarmasını hızlandıracak kadar yağ." },
+        { id: 49, time: "15:11", cat: "tech", catName: "Pişirme", term: "Crosshatch (marks)", meaning: "Izgarada çapraz baklava dilimi izi yapmak", en: "So there you go, I have my marks there, I'm going to give it a little crosshatch.", tr: "İşte böyle, ilk izleri aldım, şimdi çevirip çapraz ızgara izi vereceğim." },
+        { id: 50, time: "15:43", cat: "phrase", catName: "Kalıp & Deyim", term: "Kitchen arsenal", meaning: "Mutfak cephaneliği / bilgi ve beceri dağarcığı", en: "Take all of these tips and put them into your kitchen arsenal.", tr: "Bu tüyoların hepsini alın ve mutfak beceri dağarcığınıza (cephaneliğinize) ekleyin." }
+    ];
+
+    // AUDIO ENGINE (FEMALE / MALE & SPEED)
+    let selectedGender = 'female';
+    let speechRate = 1.0;
+    let availableVoices = [];
+    const voiceSelect = document.getElementById('voiceSelect');
+
+    function populateVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const allVoices = window.speechSynthesis.getVoices();
+        availableVoices = allVoices.filter(v => v.lang.toLowerCase().startsWith('en'));
+        voiceSelect.innerHTML = '';
+        availableVoices.forEach((voice, index) => {
+            const option = document.createElement('option');
+            option.value = index;
+            option.textContent = `${voice.name} (${voice.lang})`;
+            voiceSelect.appendChild(option);
+        });
+        autoSelectGenderVoice(selectedGender);
+    }
+
+    function autoSelectGenderVoice(gender) {
+        if (availableVoices.length === 0) return;
+        const femaleKeys = ['female', 'woman', 'zira', 'samantha', 'victoria', 'aria', 'jenny', 'hazel', 'susan', 'karen', 'google us english'];
+        const maleKeys = ['male', 'man', 'david', 'mark', 'alex', 'daniel', 'george', 'james', 'guy', 'christopher', 'arthur', 'oliver'];
+        const keys = gender === 'female' ? femaleKeys : maleKeys;
+        const idx = availableVoices.findIndex(v => keys.some(k => v.name.toLowerCase().includes(k)));
+        if (idx !== -1) voiceSelect.value = idx;
+    }
+
+    function setGender(gender) {
+        selectedGender = gender;
+        document.getElementById('btnFemale').classList.toggle('active', gender === 'female');
+        document.getElementById('btnMale').classList.toggle('active', gender === 'male');
+        autoSelectGenderVoice(gender);
+    }
+
+    function setSpeed(rate, btn) {
+        speechRate = rate;
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const cleanText = text.replace(/\(.*?\)/g, '').trim();
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = 'en-US';
+        utterance.rate = speechRate;
+        const chosenVoice = availableVoices[voiceSelect.value];
+        if (chosenVoice) {
+            utterance.voice = chosenVoice;
+            if (selectedGender === 'male' && !['david', 'mark', 'alex', 'daniel', 'george', 'guy', 'male'].some(k => chosenVoice.name.toLowerCase().includes(k))) {
+                utterance.pitch = 0.8;
+            } else {
+                utterance.pitch = 1.05;
+            }
+        } else {
+            utterance.pitch = selectedGender === 'male' ? 0.82 : 1.1;
+        }
+        window.speechSynthesis.speak(utterance);
+    }
+
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+        setTimeout(populateVoices, 200);
+    }
+
+    function switchTab(tabName, btn) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById('tab-' + tabName).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // RENDER VOCABULARY CARDS (TURKISH MEANINGS)
+    let currentFilter = 'all';
+    function renderCards() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        const grid = document.getElementById('cardsGrid');
+        grid.innerHTML = '';
+
+        const filtered = vocabulary.filter(item => {
+            const matchesCat = currentFilter === 'all' || item.cat === currentFilter;
+            const matchesSearch = item.term.toLowerCase().includes(query) ||
+                                  item.meaning.toLowerCase().includes(query) ||
+                                  item.en.toLowerCase().includes(query) ||
+                                  item.tr.toLowerCase().includes(query) ||
+                                  item.time.includes(query);
+            return matchesCat && matchesSearch;
+        });
+
+        filtered.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div>
+                    <div class="card-header">
+                        <span class="order-badge">#${item.id} • ⏱ ${item.time}</span>
+                        <span class="cat-badge cat-${item.cat}">${item.catName}</span>
+                    </div>
+                    <div class="term">${item.term}</div>
+                    <div class="meaning-tr">${item.meaning}</div>
+                    <div class="example-box">
+                        <div class="example-en">"${item.en}"</div>
+                        <div class="example-tr">${item.tr}</div>
+                        <div class="speak-actions">
+                            <button class="speak-btn" onclick="speakText('${item.term.replace(/'/g, "'")}')">🔊 Kelimeyi Dinle</button>
+                            <button class="speak-btn sentence-btn" onclick="speakText('${item.en.replace(/'/g, "'")}')">🗣️ Cümleyi Dinle</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderCards);
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderCards();
+        });
+    });
+
+    // 2. MULTIPLE CHOICE GRAMMAR DATA (35 ITEMS - ENGLISH ONLY)
+    const mcData = [
+        { topic: "Pseudo-Cleft Clauses", q: "What this technique is going to do _______ our garlic cloves evenly.", opts: ["is steam", "steaming", "are steam", "to steaming"], ans: 0, full: "What this technique is going to do is steam our garlic cloves evenly.", rule: "After 'What + subject + do is', use a bare infinitive (steam) or to-infinitive." },
+        { topic: "Causative: Get + Object + V3", q: "Before adding any seasoning, make sure to get the chicken _______ dry with paper towels.", opts: ["pat", "patted", "patting", "to pat"], ans: 1, full: "Before adding any seasoning, make sure to get the chicken patted dry with paper towels.", rule: "Passive causative structure: get + object + past participle (patted)." },
+        { topic: "Causative: Get + Object + to-Infinitive", q: "Butterflying drumsticks is a great hack to get them _______ much quicker.", opts: ["cook", "cooked", "to cook", "cooking"], ans: 2, full: "Butterflying drumsticks is a great hack to get them to cook much quicker.", rule: "Active causative structure with 'get': get + object + to + base verb." },
+        { topic: "Gerunds After Prepositions", q: "When it comes to _______ chicken, you don't have to rely solely on bread crumbs.", opts: ["bread", "breading", "breaded", "to bread"], ans: 1, full: "When it comes to breading chicken, you don't have to rely solely on bread crumbs.", rule: "In 'when it comes to', 'to' is a preposition and must be followed by a gerund (-ing)." },
+        { topic: "Time & Experience Clauses", q: "I've spent so much time in my life _______ garlic cloves by hand.", opts: ["peel", "peeled", "peeling", "to peel"], ans: 2, full: "I've spent so much time in my life peeling garlic cloves by hand.", rule: "The verb 'spend + time/money' is followed by a gerund (-ing)." },
+        { topic: "Conditional Advice", q: "If you're ever _______ with whole poultry, keep a sharp pair of kitchen shears nearby.", opts: ["work", "worked", "working", "works"], ans: 2, full: "If you're ever working with whole poultry, keep a sharp pair of kitchen shears nearby.", rule: "Present continuous in 'If you're ever + V-ing' describes an ongoing hypothetical situation." },
+        { topic: "Hypothetical 'Say'", q: "_______ you don't want to flip your eggs; simply cover the pan to trap the steam.", opts: ["Say", "Tell", "Speak", "Talk"], ans: 0, full: "Say you don't want to flip your eggs; simply cover the pan to trap the steam.", rule: "'Say' is used at the beginning of a clause to mean 'Suppose' or 'Imagine'." },
+        { topic: "Phrasal Verbs", q: "Once the garlic softens in the microwave, the cloves will pop right _______ of their skins.", opts: ["off", "out", "down", "over"], ans: 1, full: "Once the garlic softens in the microwave, the cloves will pop right out of their skins.", rule: "'Pop out (of)' means to emerge or slip out easily." },
+        { topic: "Causative: Make + Object + Base Verb", q: "The salt and sugar mixture makes the meat _______ on to its natural moisture.", opts: ["hold", "holding", "held", "to hold"], ans: 0, full: "The salt and sugar mixture makes the meat hold on to its natural moisture.", rule: "'Make + object' takes a bare infinitive (without 'to')." },
+        { topic: "Purpose Clauses", q: "Flip the microplane over _______ you can clearly see how much zest you are removing.", opts: ["so that", "in order", "because of", "despite"], ans: 0, full: "Flip the microplane over so that you can clearly see how much zest you are removing.", rule: "'So that + subject + modal (can)' introduces a clause of purpose." },
+        { topic: "Result Connectors", q: "Weighting the chicken down forces more skin to touch the skillet, _______, more crispiness.", opts: ["whereas", "hence", "although", "unless"], ans: 1, full: "Weighting the chicken down forces more skin to touch the skillet, hence, more crispiness.", rule: "'Hence' means 'as a consequence' or 'therefore' and can introduce a noun phrase." },
+        { topic: "Modal Passive", q: "Roasted chicken fat is liquid gold and should never _______ away.", opts: ["throw", "be thrown", "throwing", "threw"], ans: 1, full: "Roasted chicken fat is liquid gold and should never be thrown away.", rule: "Modal passive structure: modal + (adverb) + be + past participle." },
+        { topic: "Gerund Subjects", q: "_______ rice in the oven is the most reliable method when cooking for a large crowd.", opts: ["Cook", "Cooking", "Cooked", "Cooks"], ans: 1, full: "Cooking rice in the oven is the most reliable method when cooking for a large crowd.", rule: "A gerund (-ing) functions as a singular noun subject." },
+        { topic: "Phrasal Verbs", q: "After prepping raw meat, use the damp paper towel to wipe your station _______.", opts: ["up", "down", "out", "through"], ans: 1, full: "After prepping raw meat, use the damp paper towel to wipe your station down.", rule: "'Wipe down' means to clean a surface thoroughly with a cloth or towel." },
+        { topic: "Adjective vs. Adverb", q: "To ensure that nuts are toasted _______, spread them in a single layer on a sheet tray.", opts: ["even", "evenly", "evenness", "uneven"], ans: 1, full: "To ensure that nuts are toasted evenly, spread them in a single layer on a sheet tray.", rule: "An adverb ('evenly') is required to modify the past participle/verb 'toasted'." },
+        { topic: "Prepositions of Manner", q: "Adding an ice cube reheats leftover rice _______ making it mushy.", opts: ["without", "except", "unless", "besides"], ans: 0, full: "Adding an ice cube reheats leftover rice without making it mushy.", rule: "'Without + gerund (-ing)' expresses the absence of an unwanted result." },
+        { topic: "Quantifiers", q: "Apply just _______ oil to give the skin a nice sheen before grilling.", opts: ["many", "a few", "enough", "several"], ans: 2, full: "Apply just enough oil to give the skin a nice sheen before grilling.", rule: "'Enough' precedes uncountable nouns like 'oil' to indicate a sufficient quantity." },
+        { topic: "Relative Clauses", q: "There is a backbone here _______ you simply cut along on either side.", opts: ["who", "where", "that", "whose"], ans: 2, full: "There is a backbone here that you simply cut along on either side.", rule: "'That' (or 'which') acts as the object relative pronoun referring to 'a backbone'." },
+        { topic: "Phrasal Verbs", q: "Use a fork to fluff the steamed rice _______ before serving.", opts: ["out", "up", "off", "away"], ans: 1, full: "Use a fork to fluff the steamed rice up before serving.", rule: "'Fluff up' means to separate grains lightly so they become airy." },
+        { topic: "Negative Imperatives", q: "_______ leave your cutting board unsecured on a slick countertop.", opts: ["Not", "Don't", "Doesn't", "No"], ans: 1, full: "Don't leave your cutting board unsecured on a slick countertop.", rule: "Negative imperatives begin with 'Do not / Don't + base verb'." },
+        { topic: "Infinitive of Purpose", q: "Rinse the rice three or four times _______ the excess starch off.", opts: ["get", "getting", "to get", "got"], ans: 2, full: "Rinse the rice three or four times to get the excess starch off.", rule: "The to-infinitive ('to get') expresses purpose." },
+        { topic: "Phrasal Verbs", q: "Grilling slightly underripe fruit is a smart way to use _______ leftovers before they spoil.", opts: ["up", "in", "on", "at"], ans: 0, full: "Grilling slightly underripe fruit is a smart way to use up leftovers before they spoil.", rule: "'Use up' means to consume all of a supply so nothing is wasted." },
+        { topic: "Subject-Verb Agreement", q: "One of the most underutilized pieces of equipment in the kitchen _______ kitchen shears.", opts: ["are", "is", "were", "have been"], ans: 1, full: "One of the most underutilized pieces of equipment in the kitchen is kitchen shears.", rule: "The head noun of the subject is singular 'One', requiring singular 'is'." },
+        { topic: "Causative: Let + Object + Base Verb", q: "Coating the measuring cup with non-stick spray lets the honey _______ effortlessly.", opts: ["release", "releasing", "released", "to release"], ans: 0, full: "Coating the measuring cup with non-stick spray lets the honey release effortlessly.", rule: "'Let + object' is always followed by a bare infinitive (base verb)." },
+        { topic: "Prepositional Phrases", q: "Freeze the chicken three quarters _______ the way so it slices cleanly.", opts: ["of", "in", "on", "at"], ans: 0, full: "Freeze the chicken three quarters of the way so it slices cleanly.", rule: "Fixed quantifier phrase: 'three quarters of the way'." },
+        { topic: "Conjunctions of Time", q: "_______ you're measuring sticky ingredients like molasses, spray the cup first.", opts: ["Anytime", "During", "Until", "Since"], ans: 0, full: "Anytime you're measuring sticky ingredients like molasses, spray the cup first.", rule: "'Anytime' functions as a subordinating conjunction meaning 'whenever'." },
+        { topic: "Participial Adjectives", q: "A properly tossed salad should leave the greens crisp rather than _______.", opts: ["wilting", "wilted", "wilt", "wilts"], ans: 1, full: "A properly tossed salad should leave the greens crisp rather than wilted.", rule: "Past participle 'wilted' functions as an adjective describing the state of the greens." },
+        { topic: "Modal Verbs of Advice", q: "You _______ always keep track of when food was placed in storage containers.", opts: ["ought", "should", "have", "need"], ans: 1, full: "You should always keep track of when food was placed in storage containers.", rule: "'Should' is followed directly by a bare infinitive ('keep')." },
+        { topic: "Phrasal Verbs", q: "Spatchcocking a whole bird drastically cuts _______ on total roasting time.", opts: ["off", "down", "out", "up"], ans: 1, full: "Spatchcocking a whole bird drastically cuts down on total roasting time.", rule: "'Cut down on' means to reduce the amount or duration of something." },
+        { topic: "Parallel Structure", q: "Squeeze bottles are ideal for delivering sauces, garnishes, and _______.", opts: ["dress", "to dress", "dressings", "dressed"], ans: 2, full: "Squeeze bottles are ideal for delivering sauces, garnishes, and dressings.", rule: "Parallelism requires matching plural nouns: 'sauces, garnishes, and dressings'." },
+        { topic: "Comparatives", q: "A cast iron skillet is much _______ than a standard aluminum pan, making it ideal for pressing meat.", opts: ["heavy", "heavier", "heaviest", "more heavy"], ans: 1, full: "A cast iron skillet is much heavier than a standard aluminum pan, making it ideal for pressing meat.", rule: "Comparative form of two-syllable adjectives ending in -y is '-ier' ('heavier')." },
+        { topic: "Reduced Relative Clauses", q: "The liquid _______ for poaching should be well-seasoned with aromatics.", opts: ["using", "used", "uses", "use"], ans: 1, full: "The liquid used for poaching should be well-seasoned with aromatics.", rule: "Passive reduced relative clause: '(which is) used for poaching'." },
+        { topic: "Phrasal Verbs", q: "The bench scraper picks _______ all the sticky bits left on the cutting board.", opts: ["up", "out", "over", "into"], ans: 0, full: "The bench scraper picks up all the sticky bits left on the cutting board.", rule: "'Pick up' means to collect or gather from a surface." },
+        { topic: "Subjunctive / Imperative after 'Ensure'", q: "Before grilling fruit, make sure your grates _______ completely free of debris.", opts: ["be", "are", "is", "being"], ans: 1, full: "Before grilling fruit, make sure your grates are completely free of debris.", rule: "Plural subject 'your grates' takes plural present indicative 'are'." },
+        { topic: "Collocations", q: "Bring the poaching stock to a full-on boil, then _______ the heat to a gentle simmer.", opts: ["lower", "low", "lowly", "lowering"], ans: 0, full: "Bring the poaching stock to a full-on boil, then lower the heat to a gentle simmer.", rule: "Imperative verb 'lower' maintains parallel command structure with 'Bring'." }
+    ];
+
+    let mcList = [], mcIdx = 0, mcRight = 0, mcWrong = 0;
+
+    function initMC() {
+        mcList = [...mcData].sort(() => Math.random() - 0.5);
+        mcIdx = 0; mcRight = 0; mcWrong = 0;
+        updateMCStats();
+        renderMC();
+    }
+
+    function updateMCStats() {
+        document.getElementById('mcProgress').textContent = `${Math.min(mcIdx + 1, mcList.length)} / ${mcList.length}`;
+        document.getElementById('mcScore').textContent = mcRight;
+        document.getElementById('mcWrong').textContent = mcWrong;
+    }
+
+    function renderMC() {
+        if (mcIdx >= mcList.length) {
+            document.getElementById('mcTopic').textContent = "Completed";
+            document.getElementById('mcQuestion').textContent = `Session Complete! Final Score: ${mcRight} / ${mcList.length}`;
+            document.getElementById('mcOptions').innerHTML = `<button class="btn-primary" onclick="initMC()">Restart Drill</button>`;
+            document.getElementById('mcFeedback').style.display = 'none';
+            document.getElementById('mcNextBtn').style.display = 'none';
+            document.getElementById('mcSpeakBtn').style.display = 'none';
+            return;
+        }
+        const item = mcList[mcIdx];
+        document.getElementById('mcTopic').textContent = item.topic;
+        document.getElementById('mcQuestion').textContent = item.q;
+        document.getElementById('mcFeedback').style.display = 'none';
+        document.getElementById('mcNextBtn').style.display = 'none';
+        document.getElementById('mcSpeakBtn').style.display = 'none';
+
+        const box = document.getElementById('mcOptions');
+        box.innerHTML = '';
+        item.opts.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+            btn.onclick = () => {
+                document.querySelectorAll('#mcOptions .option-btn').forEach(b => b.disabled = true);
+                const fb = document.getElementById('mcFeedback');
+                fb.style.display = 'block';
+                if (i === item.ans) {
+                    btn.classList.add('correct');
+                    mcRight++;
+                    fb.style.background = 'var(--success-bg)';
+                    fb.style.color = '#14532d';
+                    fb.textContent = `✅ Correct! Rule: ${item.rule}`;
+                } else {
+                    btn.classList.add('wrong');
+                    mcWrong++;
+                    document.querySelectorAll('#mcOptions .option-btn')[item.ans].classList.add('correct');
+                    fb.style.background = 'var(--danger-bg)';
+                    fb.style.color = '#7f1d1d';
+                    fb.textContent = `❌ Incorrect. Correct option: "${item.opts[item.ans]}". Rule: ${item.rule}`;
+                }
+                updateMCStats();
+                document.getElementById('mcSpeakBtn').style.display = 'inline-flex';
+                document.getElementById('mcNextBtn').style.display = 'inline-block';
+            };
+            box.appendChild(btn);
+        });
+    }
+
+    function speakCurrentMC() { if (mcIdx < mcList.length) speakText(mcList[mcIdx].full); }
+    function nextMC() { mcIdx++; updateMCStats(); renderMC(); }
+
+    // 3. VERB FORMS & PREPOSITIONS DATA (30 ITEMS - ENGLISH ONLY)
+    const gapData = [
+        { topic: "Causative V3", s: "Always get your chicken [BLANK] (pat) dry before applying any dry rub.", ans: "patted", full: "Always get your chicken patted dry before applying any dry rub." },
+        { topic: "Gerunds", s: "Avoid [BLANK] (overcrowd) the skillet so the skin crisps properly.", ans: "overcrowding", full: "Avoid overcrowding the skillet so the skin crisps properly." },
+        { topic: "Phrasal Verbs", s: "Wrap the bowl tightly and poke two vent holes before popping it [BLANK] the microwave.", ans: "in", full: "Wrap the bowl tightly and poke two vent holes before popping it in the microwave." },
+        { topic: "Word Formation (Adverb)", s: "Spatchcocking [BLANK] (drastic) reduces the total cooking time of a whole turkey.", ans: "drastically", full: "Spatchcocking drastically reduces the total cooking time of a whole turkey." },
+        { topic: "Prepositions", s: "Thread the white tendon right in between the tines [BLANK] a fork.", ans: "of", full: "Thread the white tendon right in between the tines of a fork." },
+        { topic: "Gerunds after 'Without'", s: "An ice cube steams leftover rice without [BLANK] (make) it mushy.", ans: "making", full: "An ice cube steams leftover rice without making it mushy." },
+        { topic: "Prepositions", s: "Cut along either side [BLANK] the backbone using sharp kitchen shears.", ans: "of", full: "Cut along either side of the backbone using sharp kitchen shears." },
+        { topic: "Passive Voice", s: "Make sure the nuts are [BLANK] (toast) evenly on a sheet tray.", ans: "toasted", full: "Make sure the nuts are toasted evenly on a sheet tray." },
+        { topic: "Phrasal Verbs", s: "Salt and sugar help the chicken meat hold [BLANK] to moisture during roasting.", ans: "on", full: "Salt and sugar help the chicken meat hold on to moisture during roasting." },
+        { topic: "Infinitives", s: "Use a damp paper towel [BLANK] (stabilize) your cutting board.", ans: "to stabilize", full: "Use a damp paper towel to stabilize your cutting board." },
+        { topic: "Phrasal Verbs", s: "Place something heavy on top of the foil to weight the chicken [BLANK].", ans: "down", full: "Place something heavy on top of the foil to weight the chicken down." },
+        { topic: "Gerunds", s: "Squeeze bottles are great for [BLANK] (garnish) plates cleanly.", ans: "garnishing", full: "Squeeze bottles are great for garnishing plates cleanly." },
+        { topic: "Prepositions", s: "Buttermilk is very high [BLANK] acid, which tenderizes poultry.", ans: "in", full: "Buttermilk is very high in acid, which tenderizes poultry." },
+        { topic: "Phrasal Verbs", s: "Flat-packed food stacks neatly and defrosts [BLANK] a dream.", ans: "like", full: "Flat-packed food stacks neatly and defrosts like a dream." },
+        { topic: "Verb Forms", s: "Let the chicken skin render its fat before [BLANK] (turn) the heat up.", ans: "turning", full: "Let the chicken skin render its fat before turning the heat up." },
+        { topic: "Phrasal Verbs", s: "When you finish prepping, wipe your station [BLANK] with the damp towel.", ans: "down", full: "When you finish prepping, wipe your station down with the damp towel." },
+        { topic: "Prepositions", s: "It is essential to keep track [BLANK] the date when storing leftovers.", ans: "of", full: "It is essential to keep track of the date when storing leftovers." },
+        { topic: "Word Formation (Adjective)", s: "Poached chicken is super [BLANK] (versatility) and works in salads or tacos.", ans: "versatile", full: "Poached chicken is super versatile and works in salads or tacos." },
+        { topic: "Phrasal Verbs", s: "Shred the cooked chicken breast [BLANK] using two forks.", ans: "up", full: "Shred the cooked chicken breast up using two forks." },
+        { topic: "Prepositions", s: "Stretch the chicken skin flat across the sheet [BLANK] parchment paper.", ans: "of", full: "Stretch the chicken skin flat across the sheet of parchment paper." },
+        { topic: "Conditional Verb Form", s: "If you're ever [BLANK] (carve) a roast bird, reach for kitchen shears.", ans: "carving", full: "If you're ever carving a roast bird, reach for kitchen shears." },
+        { topic: "Phrasal Verbs", s: "Rinse the grains thoroughly to get the excess starch [BLANK].", ans: "off", full: "Rinse the grains thoroughly to get the excess starch off." },
+        { topic: "Prepositions", s: "Throw the pineapple slices directly [BLANK] the hot grill grates.", ans: "on", full: "Throw the pineapple slices directly on the hot grill grates." },
+        { topic: "Causative", s: "Non-stick spray lets sticky honey [BLANK] (slide) right out of the cup.", ans: "slide", full: "Non-stick spray lets sticky honey slide right out of the cup." },
+        { topic: "Prepositions", s: "She always swore [BLANK] this microwave method for steaming rice.", ans: "by", full: "She always swore by this microwave method for steaming rice." },
+        { topic: "Word Formation (Noun)", s: "Increasing contact with the pan results in much more [BLANK] (crispy).", ans: "crispiness", full: "Increasing contact with the pan results in much more crispiness." },
+        { topic: "Phrasal Verbs", s: "Don't throw leftover chicken skin [BLANK]; bake it into crispy chips.", ans: "away", full: "Don't throw leftover chicken skin away; bake it into crispy chips." },
+        { topic: "Gerunds", s: "Before [BLANK] (put) any seasoning on the meat, blot away surface moisture.", ans: "putting", full: "Before putting any seasoning on the meat, blot away surface moisture." },
+        { topic: "Prepositions", s: "Rotate the chicken 45 degrees to create crosshatch marks [BLANK] the skin.", ans: "on", full: "Rotate the chicken 45 degrees to create crosshatch marks on the skin." },
+        { topic: "Imperatives", s: "[BLANK] (strain) the rendered fat through a fine sieve and store it in the fridge.", ans: "Strain", full: "Strain the rendered fat through a fine sieve and store it in the fridge." }
+    ];
+
+    let gapList = [], gapIdx = 0, gapRight = 0;
+
+    function initGap() {
+        gapList = [...gapData].sort(() => Math.random() - 0.5);
+        gapIdx = 0; gapRight = 0;
+        document.getElementById('gapScore').textContent = '0';
+        renderGap();
+    }
+
+    function renderGap() {
+        if (gapIdx >= gapList.length) {
+            document.getElementById('gapTopic').textContent = "Completed";
+            document.getElementById('gapSentence').innerHTML = `Drill Complete! Final Score: <strong>${gapRight} / ${gapList.length}</strong>`;
+            document.getElementById('gapFeedback').style.display = 'none';
+            document.getElementById('gapNextBtn').style.display = 'none';
+            return;
+        }
+        const item = gapList[gapIdx];
+        document.getElementById('gapProgress').textContent = `${gapIdx + 1} / ${gapList.length}`;
+        document.getElementById('gapTopic').textContent = item.topic;
+        document.getElementById('gapSentence').innerHTML = item.s.replace('[BLANK]', `<input type="text" id="gapInput" class="inline-input" autocomplete="off" onkeypress="if(event.key==='Enter') checkGap()">`);
+        document.getElementById('gapFeedback').style.display = 'none';
+        document.getElementById('gapNextBtn').style.display = 'none';
+        setTimeout(() => { const el = document.getElementById('gapInput'); if (el) el.focus(); }, 40);
+    }
+
+    function checkGap() {
+        const inp = document.getElementById('gapInput');
+        if (!inp || inp.disabled) return;
+        const val = inp.value.trim().toLowerCase();
+        const ans = gapList[gapIdx].ans.toLowerCase();
+        const fb = document.getElementById('gapFeedback');
+        fb.style.display = 'block';
+        if (val === ans) {
+            gapRight++;
+            document.getElementById('gapScore').textContent = gapRight;
+            inp.style.background = 'var(--success-bg)';
+            inp.disabled = true;
+            fb.style.background = 'var(--success-bg)';
+            fb.style.color = '#14532d';
+            fb.textContent = `✅ Correct! "${gapList[gapIdx].ans}"`;
+            speakText(gapList[gapIdx].full);
+            document.getElementById('gapNextBtn').style.display = 'inline-block';
+        } else {
+            fb.style.background = 'var(--danger-bg)';
+            fb.style.color = '#7f1d1d';
+            fb.textContent = `❌ Try again (Starts with "${ans[0]}")`;
+        }
+    }
+
+    function showGap() {
+        const inp = document.getElementById('gapInput');
+        if (!inp) return;
+        inp.value = gapList[gapIdx].ans;
+        inp.disabled = true;
+        const fb = document.getElementById('gapFeedback');
+        fb.style.display = 'block';
+        fb.style.background = '#e0f2fe';
+        fb.style.color = '#075985';
+        fb.textContent = `ℹ️ Answer: "${gapList[gapIdx].ans}"`;
+        speakText(gapList[gapIdx].full);
+        document.getElementById('gapNextBtn').style.display = 'inline-block';
+    }
+
+    function nextGap() { gapIdx++; renderGap(); }
+
+    // 4. SENTENCE TRANSFORMATION DATA (20 ITEMS - ENGLISH ONLY)
+    const trData = [
+        { topic: "Pseudo-Cleft Focus", orig: "This bowl traps the steam and cooks the egg from the top.", starter: "What this bowl does is...", ans: "What this bowl does is trap the steam and cook the egg from the top." },
+        { topic: "Passive Causative (Get + V3)", orig: "You should pat the chicken dry with paper towels first.", starter: "You should get...", ans: "You should get the chicken patted dry with paper towels first." },
+        { topic: "Hypothetical 'Say'", orig: "Suppose you have a lot of fresh basil from the garden.", starter: "Say...", ans: "Say you have a lot of fresh basil from the garden." },
+        { topic: "Purpose Clause (So that)", orig: "Flip the microplane over in order to see what you are working on.", starter: "Flip the microplane over so that...", ans: "Flip the microplane over so that you can see what you are working on." },
+        { topic: "Gerund Subject", orig: "It is super important to keep track of storage dates.", starter: "Keeping...", ans: "Keeping track of storage dates is super important." },
+        { topic: "Active Causative (Make)", orig: "Salt and sugar cause the meat to hold on to moisture.", starter: "Salt and sugar make...", ans: "Salt and sugar make the meat hold on to moisture." },
+        { topic: "Active Causative (Get + to)", orig: "Butterflying drumsticks causes them to cook much faster.", starter: "Butterflying drumsticks gets...", ans: "Butterflying drumsticks gets them to cook much faster." },
+        { topic: "Modal Passive", orig: "You must not throw away leftover chicken fat.", starter: "Leftover chicken fat should not...", ans: "Leftover chicken fat should not be thrown away." },
+        { topic: "Pseudo-Cleft Focus", orig: "I take the skin and flatten it out on the parchment.", starter: "What I do is...", ans: "What I do is take the skin and flatten it out on the parchment." },
+        { topic: "Result Connector (Hence)", orig: "The weight forces more skin onto the pan, which creates more crispiness.", starter: "The weight forces more skin onto the pan, hence,...", ans: "The weight forces more skin onto the pan, hence, more crispiness." },
+        { topic: "Passive Causative (Get + V3)", orig: "Freeze the meat slightly so you can slice it really thin.", starter: "Freeze the meat slightly to get...", ans: "Freeze the meat slightly to get it sliced really thin." },
+        { topic: "Without + Gerund", orig: "The ice cube steams the rice and does not make it mushy.", starter: "The ice cube steams the rice without...", ans: "The ice cube steams the rice without making it mushy." },
+        { topic: "Conditional 'If you're ever'", orig: "Whenever you carve a roast bird, use kitchen shears.", starter: "If you're ever...", ans: "If you're ever carving a roast bird, use kitchen shears." },
+        { topic: "Active Causative (Let)", orig: "Non-stick spray allows the honey to release easily.", starter: "Non-stick spray lets...", ans: "Non-stick spray lets the honey release easily." },
+        { topic: "Infinitive of Purpose", orig: "Rinse the rice several times so you remove the excess starch.", starter: "Rinse the rice several times to...", ans: "Rinse the rice several times to remove the excess starch." },
+        { topic: "Pseudo-Cleft Focus", orig: "The bench scraper collects all those sticky bits from the board.", starter: "What the bench scraper does is...", ans: "What the bench scraper does is collect all those sticky bits from the board." },
+        { topic: "Phrasal Verb Replacement", orig: "Spatchcocking drastically reduces your cooking time.", starter: "Spatchcocking drastically cuts...", ans: "Spatchcocking drastically cuts down on your cooking time." },
+        { topic: "Negative Imperative", orig: "You should never cross-contaminate raw poultry with fresh produce.", starter: "Never...", ans: "Never cross-contaminate raw poultry with fresh produce." },
+        { topic: "Gerund after 'When it comes to'", orig: "If you want to bread chicken, Panko is the gold standard.", starter: "When it comes to...", ans: "When it comes to breading chicken, Panko is the gold standard." },
+        { topic: "Adverbial Clause of Time", orig: "Whenever you measure sticky ingredients, coat the cup with oil.", starter: "Anytime...", ans: "Anytime you measure sticky ingredients, coat the cup with oil." }
+    ];
+
+    let trList = [], trIdx = 0, trRight = 0;
+
+    function initTransform() {
+        trList = [...trData].sort(() => Math.random() - 0.5);
+        trIdx = 0; trRight = 0;
+        document.getElementById('trScore').textContent = '0';
+        renderTransform();
+    }
+
+    function renderTransform() {
+        if (trIdx >= trList.length) {
+            document.getElementById('trTopic').textContent = "Completed";
+            document.getElementById('trOriginal').textContent = `Transformation Drill Complete! Score: ${trRight} / ${trList.length}`;
+            document.getElementById('trStarter').textContent = "-";
+            document.getElementById('trInput').style.display = 'none';
+            document.getElementById('trFeedback').style.display = 'none';
+            document.getElementById('trNextBtn').style.display = 'none';
+            return;
+        }
+        const item = trList[trIdx];
+        document.getElementById('trProgress').textContent = `${trIdx + 1} / ${trList.length}`;
+        document.getElementById('trTopic').textContent = item.topic;
+        document.getElementById('trOriginal').textContent = item.orig;
+        document.getElementById('trStarter').textContent = item.starter;
+        const inp = document.getElementById('trInput');
+        inp.style.display = 'block';
+        inp.value = item.starter.replace('...', ' ');
+        inp.disabled = false;
+        inp.style.background = 'white';
+        document.getElementById('trFeedback').style.display = 'none';
+        document.getElementById('trNextBtn').style.display = 'none';
+    }
+
+    function normalizeStr(s) {
+        return s.toLowerCase().replace(/[.,!?;']/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function checkTransform() {
+        const inp = document.getElementById('trInput');
+        if (!inp || inp.disabled) return;
+        const user = normalizeStr(inp.value);
+        const target = normalizeStr(trList[trIdx].ans);
+        const fb = document.getElementById('trFeedback');
+        fb.style.display = 'block';
+
+        if (user === target) {
+            trRight++;
+            document.getElementById('trScore').textContent = trRight;
+            inp.style.background = 'var(--success-bg)';
+            inp.disabled = true;
+            fb.style.background = 'var(--success-bg)';
+            fb.style.color = '#14532d';
+            fb.textContent = `✅ Exact Match! "${trList[trIdx].ans}"`;
+            speakText(trList[trIdx].ans);
+            document.getElementById('trNextBtn').style.display = 'inline-block';
+        } else {
+            fb.style.background = 'var(--danger-bg)';
+            fb.style.color = '#7f1d1d';
+            fb.textContent = `❌ Check your word order or verb form, or click "Show Model Answer".`;
+        }
+    }
+
+    function showTransform() {
+        const inp = document.getElementById('trInput');
+        inp.value = trList[trIdx].ans;
+        inp.disabled = true;
+        const fb = document.getElementById('trFeedback');
+        fb.style.display = 'block';
+        fb.style.background = '#e0f2fe';
+        fb.style.color = '#075985';
+        fb.textContent = `ℹ️ Model Answer: "${trList[trIdx].ans}"`;
+        speakText(trList[trIdx].ans);
+        document.getElementById('trNextBtn').style.display = 'inline-block';
+    }
+
+    function nextTransform() { trIdx++; renderTransform(); }
+
+    // 5. SENTENCE STRUCTURE BUILDER (WORD ORDER - 25 ITEMS - ENGLISH ONLY)
+    const orderData = [
+        { topic: "Pseudo-Cleft Structure", words: ["What", "this", "is", "going", "to", "do", "is", "steam", "our", "garlic", "cloves."] },
+        { topic: "Passive Causative", words: ["The", "first", "step", "is", "to", "get", "it", "patted", "dry", "with", "paper", "towels."] },
+        { topic: "Conditional Advice", words: ["If", "you're", "ever", "carving", "your", "bird,", "use", "kitchen", "shears."] },
+        { topic: "Purpose Clause", words: ["Flip", "it", "over", "so", "that", "I", "can", "see", "what", "I'm", "working", "on."] },
+        { topic: "Active Causative (Make)", words: ["Salt", "and", "sugar", "make", "the", "chicken", "meat", "hold", "on", "to", "moisture."] },
+        { topic: "Hypothetical 'Say'", words: ["Say", "you", "have", "a", "ton", "of", "basil,", "make", "fresh", "pesto."] },
+        { topic: "Imperative & Safety", words: ["Always", "stabilize", "your", "cutting", "board", "with", "a", "damp", "paper", "towel."] },
+        { topic: "Active Causative (Let)", words: ["The", "non-stick", "spray", "will", "let", "the", "honey", "release", "effortlessly."] },
+        { topic: "Gerund Phrase", words: ["When", "it", "comes", "to", "breading", "chicken,", "Panko", "is", "the", "gold", "standard."] },
+        { topic: "Result Connector", words: ["More", "surface", "contact", "with", "the", "pan", "gives", "you", "more", "crispiness."] },
+        { topic: "Without + Gerund", words: ["The", "ice", "cube", "steams", "the", "rice", "without", "making", "it", "mushy."] },
+        { topic: "Phrasal Verb Structure", words: ["Spatchcocking", "a", "whole", "chicken", "drastically", "cuts", "down", "your", "cook", "time."] },
+        { topic: "Modal Passive", words: ["Rendered", "chicken", "fat", "is", "liquid", "gold", "and", "should", "be", "saved."] },
+        { topic: "Infinitive of Purpose", words: ["Rinse", "the", "rice", "three", "times", "to", "get", "the", "excess", "starch", "off."] },
+        { topic: "Superlative Structure", words: ["One", "of", "the", "most", "underutilized", "tools", "in", "the", "kitchen", "is", "shears."] },
+        { topic: "Passive Infinitive", words: ["Spread", "the", "nuts", "on", "a", "tray", "to", "ensure", "they", "are", "toasted", "evenly."] },
+        { topic: "Negative Imperative", words: ["Do", "not", "throw", "leftover", "chicken", "skin", "away", "after", "butchering."] },
+        { topic: "Time Clause", words: ["Anytime", "you're", "measuring", "sticky", "ingredients,", "spray", "the", "cup", "first."] },
+        { topic: "Phrasal Verb Structure", words: ["When", "you're", "done", "prepping,", "wipe", "your", "station", "down", "thoroughly."] },
+        { topic: "Gerund Subject", words: ["Flat", "packing", "your", "food", "in", "bags", "saves", "freezer", "space."] },
+        { topic: "Active Causative (Get)", words: ["Butterflying", "drumsticks", "is", "a", "great", "way", "to", "get", "them", "to", "cook", "quicker."] },
+        { topic: "Prepositional Phrase", words: ["Thread", "the", "tendon", "in", "between", "the", "tines", "of", "the", "fork."] },
+        { topic: "Imperative Sequence", words: ["Bring", "the", "stock", "to", "a", "full-on", "boil,", "then", "lower", "the", "heat."] },
+        { topic: "Comparative Structure", words: ["A", "cast", "iron", "skillet", "is", "more", "effective", "because", "it", "is", "heavier."] },
+        { topic: "Modal Advice", words: ["You", "should", "always", "keep", "track", "of", "when", "food", "was", "stored."] }
+    ];
+
+    let ordList = [], ordIdx = 0, ordRight = 0, currentBank = [], currentAnswer = [];
+
+    function initOrder() {
+        ordList = [...orderData].sort(() => Math.random() - 0.5);
+        ordIdx = 0; ordRight = 0;
+        document.getElementById('ordScore').textContent = '0';
+        renderOrder();
+    }
+
+    function renderOrder() {
+        if (ordIdx >= ordList.length) {
+            document.getElementById('ordTopic').textContent = "Completed";
+            document.getElementById('answerZone').innerHTML = `<strong>All 25 Structures Built! Final Score: ${ordRight} / ${ordList.length}</strong>`;
+            document.getElementById('wordBank').innerHTML = '';
+            document.getElementById('ordFeedback').style.display = 'none';
+            document.getElementById('ordNextBtn').style.display = 'none';
+            return;
+        }
+        const item = ordList[ordIdx];
+        document.getElementById('ordProgress').textContent = `${ordIdx + 1} / ${ordList.length}`;
+        document.getElementById('ordTopic').textContent = item.topic;
+        currentBank = [...item.words].sort(() => Math.random() - 0.5);
+        currentAnswer = [];
+        document.getElementById('ordFeedback').style.display = 'none';
+        document.getElementById('ordNextBtn').style.display = 'none';
+        drawTiles();
+    }
+
+    function drawTiles() {
+        const az = document.getElementById('answerZone');
+        const wb = document.getElementById('wordBank');
+        az.innerHTML = ''; wb.innerHTML = '';
+
+        currentAnswer.forEach((word, idx) => {
+            const chip = document.createElement('div');
+            chip.className = 'word-chip';
+            chip.textContent = word;
+            chip.onclick = () => {
+                currentAnswer.splice(idx, 1);
+                currentBank.push(word);
+                drawTiles();
+            };
+            az.appendChild(chip);
+        });
+
+        currentBank.forEach((word, idx) => {
+            const chip = document.createElement('div');
+            chip.className = 'word-chip';
+            chip.textContent = word;
+            chip.onclick = () => {
+                currentBank.splice(idx, 1);
+                currentAnswer.push(word);
+                drawTiles();
+            };
+            wb.appendChild(chip);
+        });
+    }
+
+    function resetCurrentOrder() {
+        const item = ordList[ordIdx];
+        currentBank = [...item.words].sort(() => Math.random() - 0.5);
+        currentAnswer = [];
+        document.getElementById('ordFeedback').style.display = 'none';
+        drawTiles();
+    }
+
+    function checkOrder() {
+        const target = ordList[ordIdx].words.join(' ');
+        const built = currentAnswer.join(' ');
+        const fb = document.getElementById('ordFeedback');
+        fb.style.display = 'block';
+        if (built === target) {
+            ordRight++;
+            document.getElementById('ordScore').textContent = ordRight;
+            fb.style.background = 'var(--success-bg)';
+            fb.style.color = '#14532d';
+            fb.textContent = `✅ Correct Structure! "${target}"`;
+            speakText(target);
+            document.getElementById('ordNextBtn').style.display = 'inline-block';
+        } else {
+            fb.style.background = 'var(--danger-bg)';
+            fb.style.color = '#7f1d1d';
+            fb.textContent = `❌ Not quite right. Check capitalization, punctuation, and clause order.`;
+        }
+    }
+
+    function nextOrder() { ordIdx++; renderOrder(); }
+
+    // INITIALIZE
+    renderCards();
+    initMC();
+    initGap();
+    initTransform();
+    initOrder();
+</script>
+
+</body>
+</html>
